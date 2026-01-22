@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthropic 模型管理工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 Anthropic 模型管理工具</h1>
+      <p class="subtitle">管理 Claude Code 环境变量配置</p>
+    </header>
+
+    <main>
+      <!-- 模型列表管理 -->
+      <section class="card">
+        <h2>📋 模型列表管理</h2>
+        <div class="model-input-group">
+          <input
+            type="text"
+            id="newModel"
+            placeholder="输入模型名称，例如：claude-opus-4-5-20251101"
+            class="input-field"
+          >
+          <button id="addModel" class="btn btn-primary">添加模型</button>
+        </div>
+        <ul id="modelList" class="model-list"></ul>
+      </section>
+
+      <!-- 环境变量选择 -->
+      <section class="card">
+        <h2>⚙️ 环境变量配置</h2>
+        <div class="env-config">
+          <div class="selector-group">
+            <label for="sonnetModel">ANTHROPIC_DEFAULT_SONNET_MODEL</label>
+            <select id="sonnetModel" class="select-field"></select>
+          </div>
+
+          <div class="selector-group">
+            <label for="opusModel">ANTHROPIC_DEFAULT_OPUS_MODEL</label>
+            <select id="opusModel" class="select-field"></select>
+          </div>
+
+          <div class="selector-group">
+            <label for="haikuModel">ANTHROPIC_DEFAULT_HAIKU_MODEL</label>
+            <select id="haikuModel" class="select-field"></select>
+          </div>
+
+          <button id="saveConfig" class="btn btn-success btn-large">💾 保存并应用配置</button>
+        </div>
+      </section>
+
+      <!-- 状态提示 -->
+      <div id="status" class="status-message"></div>
+    </main>
+
+    <footer>
+      <div class="footer-section">
+        <h3>📄 快速查看配置文件</h3>
+        <div class="command-box">
+          <code>touch ~/.zshrc && open -e ~/.zshrc</code>
+          <button class="btn-copy" onclick="window.modelManager.copyCommand('touch ~/.zshrc && open -e ~/.zshrc', event)">
+            📋 复制命令
+          </button>
+        </div>
+        <p class="footer-tip">复制后在终端执行可打开 .zshrc 文件</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
